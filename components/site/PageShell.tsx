@@ -1,5 +1,4 @@
-import { GsapReveal } from "@/components/site/GsapReveal";
-import { SubPageContent, SubPageHero } from "@/components/site/SubPageHero";
+import { SubPageLayout } from "@/components/site/subpage/SubPageLayout";
 import type { ReactNode } from "react";
 import type { SITE_IMAGES } from "@/lib/site/images";
 
@@ -11,24 +10,25 @@ export function PageShell({
   imageKey,
   lead,
   children,
+  sectionLabel,
 }: {
   title: string;
   breadcrumb?: { label: string; href?: string }[];
   imageKey?: BannerKey;
   lead?: ReactNode;
   children: ReactNode;
+  sectionLabel?: string;
 }) {
   return (
-    <>
-      <SubPageHero title={title} breadcrumb={breadcrumb} imageKey={imageKey} />
-      <SubPageContent>
-        {lead && (
-          <GsapReveal className="mb-14 md:mb-20">
-            {lead}
-          </GsapReveal>
-        )}
-        <GsapReveal delay={lead ? 0.08 : 0}>{children}</GsapReveal>
-      </SubPageContent>
-    </>
+    <SubPageLayout
+      pageTitle={title}
+      sectionLabel={sectionLabel ?? breadcrumb?.[0]?.label}
+      breadcrumb={breadcrumb ?? [{ label: title }]}
+      imageKey={imageKey}
+      lead={lead}
+      wide
+    >
+      {children}
+    </SubPageLayout>
   );
 }

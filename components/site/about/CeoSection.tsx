@@ -3,28 +3,20 @@ import { SITE_IMAGES } from "@/lib/site/images";
 
 export function CeoSection() {
   return (
-    <article className="grid gap-12 lg:grid-cols-[240px_1fr] lg:gap-16">
-      <div className="relative aspect-[3/4] max-w-[240px] overflow-hidden bg-[var(--site-bg-muted)]">
+    <article className="ch-ceo">
+      <div className="ch-ceo__visual">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={SITE_IMAGES.subpage.ceo} alt="" className="h-full w-full object-cover" />
+        <img src={SITE_IMAGES.subpage.ceo} alt="" />
       </div>
-      <div>
-        <p className="text-[13px] font-semibold uppercase tracking-wider" style={{ color: "var(--site-text-muted)" }}>
-          CEO Message
-        </p>
-        <h2 className="mt-4 text-[clamp(1.375rem,2.5vw,1.75rem)] font-bold leading-snug tracking-tight" style={{ color: "var(--site-text)" }}>
-          {MYZ_CEO.title}
-        </h2>
-        <div className="mt-10 space-y-5">
+      <div className="ch-ceo__content">
+        <p className="subpage-lead__eyebrow">CEO Message</p>
+        <h2 className="ch-ceo__headline">{MYZ_CEO.title}</h2>
+        <div className="ch-ceo__text">
           {MYZ_CEO.paragraphs.map((p, i) => (
-            <p key={i} className="text-[15px] leading-[1.9]" style={{ color: "var(--site-text-secondary)" }}>
-              {p}
-            </p>
+            <p key={i}>{p}</p>
           ))}
         </div>
-        <p className="mt-12 border-t pt-8 text-[14px] font-semibold" style={{ borderColor: "var(--site-border)", color: "var(--site-text)" }}>
-          {MYZ_CEO.signature}
-        </p>
+        <p className="ch-ceo__sign">{MYZ_CEO.signature}</p>
       </div>
     </article>
   );
