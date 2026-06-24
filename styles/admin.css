@@ -1,0 +1,164 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+@import url("https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css");
+
+/* ─── Admin 전용 · Toss 스타일 ─── */
+.admin-root {
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.admin-root * {
+  font-family: inherit;
+}
+
+.admin-card {
+  border-radius: 20px;
+  background: var(--color-surface-elevated);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.admin-card--flat {
+  box-shadow: none;
+  border: 1px solid var(--color-border);
+}
+
+.admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 14px;
+  font-weight: 700;
+  transition: all 0.15s ease;
+}
+
+.admin-btn-primary {
+  background: var(--color-brand);
+  color: #fff;
+  padding: 12px 20px;
+  font-size: 15px;
+}
+
+.admin-btn-primary:hover {
+  background: var(--color-brand-hover);
+}
+
+.admin-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.admin-btn-secondary {
+  background: var(--color-surface);
+  color: var(--color-ink-secondary);
+  padding: 12px 20px;
+  font-size: 15px;
+}
+
+.admin-btn-ghost {
+  background: transparent;
+  color: var(--color-ink-secondary);
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.admin-btn-ghost:hover {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.admin-input {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-elevated);
+  padding: 14px 16px;
+  font-size: 15px;
+  color: var(--color-ink);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.admin-input:focus {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand) 12%, transparent);
+}
+
+.admin-input::placeholder {
+  color: var(--color-ink-disabled);
+}
+
+.admin-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink-secondary);
+}
+
+.admin-list-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--color-border);
+  transition: background 0.12s;
+}
+
+.admin-list-row:last-child {
+  border-bottom: none;
+}
+
+.admin-list-row:hover {
+  background: color-mix(in srgb, var(--color-surface) 60%, transparent);
+}
+
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-badge-blue {
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+}
+
+.admin-badge-green {
+  background: #e8faf0;
+  color: var(--color-success);
+}
+
+.admin-badge-gray {
+  background: var(--color-surface);
+  color: var(--color-ink-tertiary);
+}
+
+.admin-kpi {
+  border-radius: 20px;
+  background: var(--color-surface-elevated);
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.admin-nav-active {
+  background: var(--color-surface-elevated) !important;
+  color: var(--color-brand) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.admin-mobile-nav {
+  padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+}
+
+@media print {
+  .admin-root .admin-sidebar,
+  .admin-root .admin-mobile-bar,
+  .admin-root .admin-topbar {
+    display: none !important;
+  }
+}
